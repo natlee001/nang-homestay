@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffae9">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Quản lý · Nắng Homestay</title>
+  <link rel="icon" href="../sun.svg">
+  <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="./admin.css">
+  <script type="module" src="./dashboard.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="#tong-quan" aria-label="Nắng Homestay · Tổng quan">
+        <img src="../sun.svg" width="48" height="48" alt="">
+        <span>Nắng<small>homestay</small></span>
+      </a>
+      <nav aria-label="Quản lý">
+        <a href="#tong-quan"><i data-icon="grid"></i>Tổng quan</a>
+        <a href="#lich-phong"><i data-icon="calendar"></i>Lịch phòng</a>
+        <a href="#don-dat"><i data-icon="book"></i>Đơn đặt phòng</a>
+      </nav>
+      <a class="site" href="../" target="_blank" rel="noopener">Xem website<i data-icon="upRight"></i></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <h1><span id="heading">Hôm nay ở Nắng</span><svg class="rays" viewBox="0 0 55 50" fill="none" aria-hidden="true"><path d="m6 23 4-18M21 30 38 9m-8 33 21-5"/></svg></h1>
+        <p id="summary"></p>
+      </div>
+      <div class="actions">
+        <label class="toggle"><input type="checkbox" role="switch" id="sample"><span></span>Dữ liệu mẫu</label>
+        <button class="primary" data-add><i data-icon="plus"></i>Thêm đơn</button>
+      </div>
+    </section>
+    <div id="view"></div>
+    <footer>
+      <span id="mode"></span>
+      <button id="reset" hidden>Đặt lại mẫu</button>
+    </footer>
+  </main>
+  <dialog id="modal" aria-labelledby="title"></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

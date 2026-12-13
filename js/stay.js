@@ -20,8 +20,11 @@ export function validDates(start, end) {
   return valid(start) && valid(end) && start >= today() && end > start
 }
 
-// Only the demo stay is saved. Names, phone numbers and messages are discarded.
+// The guest form discards contact details. Admin can assign a display label.
 const key = 'nang-homestay:demo'
+export function saveBookings(rows) {
+  localStorage.setItem(key, JSON.stringify(rows))
+}
 export function bookings() {
   const rows = JSON.parse(localStorage.getItem(key) || '[]')
   return rows.filter(row => rooms.some(r => r.id === row.room) &&
@@ -37,9 +40,9 @@ export function reserve(room, { start, end, guests }) {
   if (busyRooms(start, end).includes(room.id)) throw new Error('unavailable')
   const code = 'NG-' + crypto.randomUUID().slice(0,8).toUpperCase()
   const row = { code, room: room.id, start, end, guests, total: room.rate * nights(start,end) }
-  localStorage.setItem(key, JSON.stringify([row, ...bookings()]))
+  saveBookings([row, ...bookings()])
   return row
 }
 export function cancelBooking(code) {
-  localStorage.setItem(key, JSON.stringify(bookings().filter(b => b.code !== code)))
+  saveBookings(bookings().filter(b => b.code !== code))
 }

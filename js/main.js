@@ -145,6 +145,12 @@ function showAll() {
 function refresh() {
   if (filtered) searchRooms(false)
 }
+window.addEventListener('storage', event => {
+  if (event.key === 'nang-homestay:demo') {
+    refresh()
+    if ($('#orders')) myStays(refresh)
+  }
+})
 
 function searchRooms(scroll = true) {
   if (!validDates(stay.start,stay.end)) {
