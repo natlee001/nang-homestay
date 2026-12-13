@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffbec">
+  <title>Nắng Homestay — Đà Lạt</title>
+  <meta name="description" content="Ghé thăm ba căn phòng ngập nắng ở Đà Lạt và thử đặt một kỳ nghỉ tại Nắng Homestay.">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nắng Homestay — Đà Lạt">
+  <meta property="og:description" content="Một chút nắng, một chút mơ. Ghé thăm ba căn phòng của Nắng trong bản demo này.">
+  <meta property="og:url" content="https://natlee001.github.io/nang-homestay/">
+  <meta property="og:image" content="https://natlee001.github.io/nang-homestay/images/mai.webp">
+  <link rel="icon" href="./sun.svg">
+  <link rel="preload" as="image" href="./images/mai.webp">
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./booking.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#phong" data-en="Skip to rooms">Đến phần chọn phòng</a>
+  <header class="mast">
+    <a class="brand" href="#top" aria-label="Nắng Homestay">
+      <img src="./sun.svg" width="54" height="54" alt="">
+      <span>Nắng<small>homestay</small></span>
+    </a>
+    <nav id="nav">
+      <a href="#top" class="current" data-en="Home">Trang chủ</a>
+      <a href="#phong" data-en="Rooms">Phòng nghỉ</a>
+      <a href="#goc-nha" data-en="Our home">Góc nhà</a>
+      <a href="#lien-he" data-en="Contact">Liên hệ</a>
+    </nav>
+    <div class="head-actions">
+      <div class="language">
+        <button id="language" aria-expanded="false" aria-controls="languages" aria-label="Ngôn ngữ" data-en-label="Language">
+          <i data-icon="globe"></i><span>VI</span><i data-icon="chevron"></i>
+        </button>
+        <div class="popover" id="languages" hidden>
+          <button lang="vi" data-language="vi">Tiếng Việt</button>
+          <button lang="en" data-language="en">English</button>
+        </div>
+      </div>
+      <button class="button head-book" data-book><span data-en="Book now">Đặt phòng</span><i data-icon="upRight"></i></button>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i data-icon="menu"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Nắng Homestay">
+      <div class="hero-view">
+        <div class="frames" aria-hidden="true">
+          <img class="visible" alt="" src="./images/mai.webp" fetchpriority="high">
+          <img alt="" src="./images/nha.webp" fetchpriority="low">
+          <img alt="" src="./images/bep.webp" fetchpriority="low">
+        </div>
+        <div class="intro">
+          <div class="eyebrow"><i data-icon="pin"></i><span data-en="Da Lat, Vietnam">Đà Lạt, Việt Nam</span></div>
+          <h1>
+            <span class="line"><span data-en="A little sun,">Một chút nắng,</span>
+              <svg class="sun-sketch" aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M51 28C67 25 76 36 74 52S60 78 45 74C26 70 23 56 28 43Q33 29 51 28Z"/>
+                <path d="M49 14 51 3M72 19 79 9M86 35 96 32M86 58 97 60M75 78 81 88M54 86 54 98M31 83 26 93M14 66 4 71M14 44 3 42M27 23 19 14"/>
+              </svg>
+            </span>
+            <em data-en="a little dream.">một chút mơ.</em>
+          </h1>
+          <a href="#phong" class="explore"><span data-en="Explore rooms">Khám phá phòng</span><i data-icon="arrow" class="down"></i></a>
+        </div>
+        <div class="slider">
+          <div class="pagination" aria-live="polite"><span id="index">01</span><span class="track"></span>03</div>
+          <button class="round" id="previous" aria-label="Ảnh trước" data-en-label="Previous photo"><i data-icon="arrow" class="left"></i></button>
+          <button class="round" id="next" aria-label="Ảnh tiếp theo" data-en-label="Next photo"><i data-icon="arrow"></i></button>
+        </div>
+      </div>
+      <div class="search-bar" id="tim-phong">
+        <button class="field" data-date="start">
+          <i data-icon="calendar"></i>
+          <span><b data-en="Check-in">Nhận phòng</b><span class="date-start"></span></span>
+          <i data-icon="chevron"></i>
+        </button>
+        <button class="field" data-date="end">
+          <i data-icon="calendar"></i>
+          <span><b data-en="Check-out">Trả phòng</b><span class="date-end"></span></span>
+          <i data-icon="chevron"></i>
+        </button>
+        <div class="guest-wrap">
+          <button id="guest-trigger" class="field" aria-expanded="false" aria-controls="guest-popup">
+            <i data-icon="people"></i>
+            <span><b data-en="Guests">Số khách</b><span id="guest-total"></span></span>
+            <i data-icon="chevron"></i>
+          </button>
+          <div class="popover" id="guest-popup" hidden></div>
+        </div>
+        <button id="search" class="button"><i data-icon="search"></i><span data-en="Find rooms">Tìm phòng</span></button>
+      </div>
+    </section>
+    <section id="phong" class="section rooms" tabindex="-1">
+      <div class="title-wrap">
+        <h2 data-en="Rooms at Nắng">Phòng nhà Nắng</h2>
+        <svg class="rays" viewBox="0 0 55 50" fill="none" aria-hidden="true"><path d="m6 23 4-18M21 30 38 9m-8 33 21-5"/></svg>
+      </div>
+      <div id="results" aria-live="polite"></div>
+      <div id="room-list"></div>
+    </section>
+
+    <section id="goc-nha" class="section house">
+      <div class="house-photo">
+        <button class="picture" data-photo="nha">
+          <img loading="lazy" src="./images/nha.webp" alt="Vườn hoa trước sân" data-en-alt="The flower garden in front of the house">
+          <span class="round"><i data-icon="expand"></i></span>
+        </button>
+      </div>
+      <div class="story">
+        <h2 data-en="Around the house">Góc nhà</h2>
+        <p data-en="Brew a cup of coffee in the kitchen, then pick a sunny spot on the bench by the hydrangeas.">Sáng pha cà phê trong bếp, mang ra hiên ngồi cạnh khóm cẩm tú cầu. Nắng lên vừa kịp ấm chỗ ngồi.</p>
+        <button class="explore" data-photo="nha"><span data-en="View all photos">Xem tất cả ảnh</span><i data-icon="upRight"></i></button>
+        <button class="picture small-photo" data-photo="bep">
+          <img loading="lazy" src="./images/bep.webp" alt="Bàn ăn bên cửa sổ" data-en-alt="Breakfast by the window">
+          <span class="round"><i data-icon="expand"></i></span>
+        </button>
+      </div>
+    </section>
+  </main>
+  <footer id="lien-he">
+    <div class="footer-inner section">
+      <div id="footer-brand"></div>
+      <div>
+        <h3 data-en="Contact">Liên hệ</h3>
+        <a href="mailto:nang.homestay@example.com">nang.homestay@example.com</a>
+        <span data-en="Da Lat, Vietnam">Đà Lạt, Việt Nam</span>
+      </div>
+      <div>
+        <h3 data-en="Your stay">Kỳ nghỉ</h3>
+        <span data-en="Check-in from 14:00">Nhận phòng từ 14:00</span>
+        <span data-en="Check-out by 12:00">Trả phòng trước 12:00</span>
+      </div>
+      <div>
+        <button id="my-stays" class="explore"><span data-en="My bookings">Đơn của tôi</span><i data-icon="upRight"></i></button>
+      </div>
+      <a href="#top" class="round" aria-label="Về đầu trang" data-en-label="Back to top"><i class="up" data-icon="arrow"></i></a>
+    </div>
+  </footer>
+  <dialog id="panel" aria-labelledby="dialog-title"></dialog>
+  <dialog id="calendar" aria-labelledby="cal-title"></dialog>
+</body>
+</html>
